@@ -1,0 +1,127 @@
+(function (g) {
+  const CC = g.CC, { P, H, UL, OL, KEY, WARN, EX, TAB, CHART, ASK, TOOL, GO, q } = CC.dsl;
+
+  CC.lesson({
+    id: 'f1', module: 'm3', min: 13, title: 'Les deux limites qui tuent un compte',
+    intro: 'Perte du jour, perte totale. Il faut savoir calculer les deux à tout moment, sans calculatrice et sous stress.',
+    blocks: [
+      H('1. La perte journalière'),
+      P('Exemple FTMO en 2 phases : ton <b>équité</b> ne doit pas descendre sous le <b>solde de minuit moins 5 % du capital de départ</b>. Équité = solde + résultat des positions ouvertes. Donc une perte non fermée compte.'),
+      EX('<p>Compte 10 000 $. Solde à minuit : 10 200 $. Limite du jour : 10 200 − 500 = <b>9 700 $</b>.</p><p>Le matin tu gagnes 100 $. L’après-midi, une position ouverte passe à −600 $. Équité = 9 700 $. <b>Compte perdu</b>, même si le prix remonte ensuite.</p>'),
+      ASK('Compte 10 000 $, solde à minuit 9 800 $, perte du jour maximale 5 %. À quelle équité le compte est-il perdu aujourd’hui ?', ['9 500 $', '9 300 $', '9 000 $'], 1, '9 800 − 500 = 9 300 $. Les 5 % se calculent sur le capital de départ (500 $), et se retirent du solde de minuit.'),
+      P('Attention : d’autres entreprises partent du <b>plus haut entre solde et équité</b> au début du jour (The5ers). Si tu gardes une position gagnante la nuit, ta limite est alors plus proche que tu ne crois.'),
+      H('2. La perte totale'),
+      P('C’est le plancher du compte. Il existe trois types, du plus facile au plus dur :'),
+      TOOL('drawdown', 'Même trader, trois règles, trois destins'),
+      KEY('Deux questions à poser pour chaque règle : est-ce que le plancher bouge ? Est-il calculé sur le solde ou sur l’équité ?'),
+      H('L’heure de remise à zéro'),
+      P('La limite du jour repart à minuit, mais <b>à l’heure de l’entreprise</b>. Chez FTMO, c’est minuit en Europe centrale : <b>23:00 au Maroc en hiver, 22:00 en été</b>. Un trade à 22:30 et un trade à 23:30 peuvent compter pour deux jours différents.'),
+      WARN('Ta vraie limite doit être plus petite que celle de l’entreprise. Pour une limite de 5 %, arrête-toi à −1,5 % ou après 2 pertes. Ainsi, une seule mauvaise journée ne peut jamais tuer le compte.'),
+      GO('#/exercices/regles', 'S’entraîner : ai-je encore le droit de trader ?'),
+    ],
+    darija: 'كاينين جوج حدود: <b>ديال النهار</b> و <b>الإجمالي</b>. مثلا FTMO: خد الرصيد ديال نص الليل ونقص منو <b>5 % ديال الرأسمال الأول</b>. إلا الـ <b>équité</b> (الرصيد + الـ trade المفتوح) قاست هاد الرقم، سالا الحساب، واخا يرجع الثمن من بعد. والحد كيتجدد مع <b>23:00 بتوقيت المغرب فـ الشتا</b>. دير لراسك حد أصغر: <b>جوج خسارات وسالا النهار</b>.',
+    quiz: [
+      q('FTMO 2 phases, compte 10 000 $, solde à minuit 10 400 $. Limite de l’équité pour la journée ?', ['9 500 $', '9 900 $', '9 880 $'], 1, '10 400 − 500 = 9 900 $.'),
+      q('Ton solde est bon, mais une position ouverte fait passer l’équité sous la limite pendant 10 secondes. Résultat ?', ['Rien, la position n’est pas fermée', 'Le compte est perdu', 'Un avertissement'], 1, 'La limite est surveillée sur l’équité, en direct.'),
+      q('Plancher suiveur en fin de journée de 2 000 $ sur 50 000 $. Tu clôtures le jour 1 à 51 000 $. Nouveau plancher ?', ['48 000 $', '49 000 $', '51 000 $'], 1, '51 000 − 2 000 = 49 000 $. Le plancher monte avec ton meilleur solde de clôture.'),
+      q('Quel type de perte maximale est le plus dur pour un débutant ?', ['Fixe', 'Suiveur en fin de journée', 'Suiveur en direct sur l’équité'], 2, 'Même un gain non réalisé fait monter le plancher.'),
+      q('Plancher suiveur en direct de 2 000 $ sur 50 000 $. Un trade monte à +1 500 $, puis tu le fermes à 0. Marge restante ?', ['2 000 $', '500 $', '1 500 $'], 1, 'Le plancher est monté à 49 500 $. Ton solde est à 50 000 $ : il reste 500 $, sans avoir rien perdu.'),
+      q('À quelle heure du Maroc, en hiver, la limite du jour FTMO repart-elle ?', ['00:00', '23:00', '22:00'], 1, 'Minuit en Europe centrale = 23:00 GMT en hiver.'),
+    ],
+    cards: [['Équité, c’est quoi ?', 'Solde + résultat des positions encore ouvertes. C’est elle que les limites surveillent.'], ['Calcul de la limite du jour chez FTMO (2 phases) ?', 'Solde de minuit − 5 % du capital de départ.'], ['Les trois types de perte totale, du plus facile au plus dur ?', 'Fixe, suiveur en fin de journée, suiveur en direct sur l’équité.'], ['Remise à zéro FTMO, heure du Maroc ?', '23:00 en hiver, 22:00 en été.'], ['Ta limite personnelle par jour ?', '−1,5 % ou 2 pertes. Toujours plus stricte que celle de l’entreprise.']],
+    sources: [['FTMO : objectifs de trading', 'https://ftmo.com/en/trading-objectives/'], ['The5ers : High Stakes', 'https://the5ers.com/high-stakes/'], ['Topstep : Maximum Loss Limit', 'https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit'], ['MyFundedFutures : drawdown en direct', 'https://help.myfundedfutures.com/en/articles/12802721-intraday-drawdown-explained']],
+  });
+
+  CC.lesson({
+    id: 'f2', module: 'm3', min: 11, title: 'Les règles que personne ne lit',
+    intro: 'Certaines règles ne s’appliquent qu’après la réussite du challenge. Beaucoup les découvrent quand leur retrait est refusé.',
+    blocks: [
+      ASK('Quand les règles les plus gênantes (annonces, risque par trade, régularité) commencent-elles souvent ?', ['Pendant la phase 1', 'Une fois le compte financé', 'Jamais'], 1, 'Le challenge est souvent plus libre que le compte financé. Lis les deux séries de règles avant de payer.'),
+      H('Les dix pièges'),
+      TAB(['Règle', 'Exemple vérifié en décembre 2026'], [
+        ['<b>Risque par trade</b>', 'FundedNext : 3 % de risque ouvert au total sur compte financé. Alpha Capital : 2 à 3 % de perte flottante par instrument.'],
+        ['<b>Annonces</b>', 'FTMO Standard financé : aucun ordre exécuté 2 minutes avant et après une grande annonce. Même un stop ou un objectif touché peut compter.'],
+        ['<b>Régularité</b>', 'FTMO 1 phase : ton meilleur jour ne doit pas dépasser 50 % du profit total. Ça retarde le retrait, ça ne ferme pas le compte.'],
+        ['<b>Durée des trades</b>', 'FundedNext : les trades de moins de 30 secondes doivent rester sous 30 % du profit.'],
+        ['<b>Inactivité</b>', '30 jours chez FundedNext et The5ers, 7 jours chez MyFundedFutures.'],
+        ['<b>Stop obligatoire</b>', 'Oui chez FundedNext.'],
+        ['<b>Positions opposées</b>', 'Acheter sur un compte et vendre sur un autre : interdit chez toutes les entreprises vérifiées (FTMO, The5ers, E8, Topstep).'],
+        ['<b>Copie, robots, « je passe ton challenge »</b>', 'Interdit ou très risqué. Payer quelqu’un pour passer ton challenge te fera perdre le compte.'],
+        ['<b>VPN et adresse IP</b>', 'Topstep interdit tous les VPN. FTMO les accepte, sauf depuis les États-Unis.'],
+        ['<b>Week-end</b>', 'FTMO Standard financé : positions fermées avant le week-end. La version Swing l’autorise.'],
+      ]),
+      H('La règle de régularité, en chiffres'),
+      EX('<p>Meilleur jour : 600 $. Profit total : 1 000 $. Ratio : 60 %. Avec une règle à 50 %, il faut continuer jusqu’à 600 ÷ 0,50 = <b>1 200 $</b> de profit total.</p>'),
+      P('Ce que ça veut dire en pratique : un gros coup de chance ne sert à rien. Les petites journées régulières sont payées plus vite.'),
+      H('Ta méthode de lecture'),
+      OL('Ouvre la page officielle des règles, pas un site de comparaison (ils sont payés à la commission).', 'Fais une copie datée (PDF ou capture) le jour de l’achat.', 'Remplis la liste « Avant de payer » dans la page Prop firms.', 'Écris au support pour toute règle floue et garde la réponse.'),
+      WARN('Une entreprise qui change les règles des comptes déjà vendus est un signal d’alarme. FundingTicks l’a fait en décembre 2025, puis a annoncé sa fermeture en janvier 2026.'),
+    ],
+    darija: 'بزاف ديال القواعد كيبداو غير <b>من بعد ما تدوز الـ challenge</b>: ما تخدمش فـ وقت الأخبار الكبار، ما تخاطرش كتر من 2 حتى 3 %، وما يكونش نهار واحد فيه أكتر من نص الربح. اقرا القواعد ديال <b>الحساب الممول</b> قبل ما تخلص، ماشي غير ديال الـ challenge. وصور الصفحة ديال القواعد نهار اللي غادي تشري.',
+    quiz: [
+      q('Ton meilleur jour a rapporté 900 $, ton profit total est 1 500 $. Avec une règle de 50 %, quel total faut-il atteindre ?', ['1 500 $, c’est bon', '1 800 $', '3 000 $'], 1, '900 ÷ 0,50 = 1 800 $.'),
+      q('Sur un compte FTMO Standard financé, ton stop est touché 1 minute après le NFP. Problème ?', ['Non, seul l’ordre d’entrée compte', 'Oui, l’exécution d’un stop dans la fenêtre peut compter', 'Seulement si tu gagnes'], 1, 'La règle parle d’exécution d’ordres, stops et objectifs compris. Le plus simple : pas de position pendant l’annonce.'),
+      q('Un service propose de « passer ton challenge » contre 200 $. Tu :', ['Acceptes, c’est plus rapide', 'Refuses : c’est interdit et le compte sera perdu', 'Demandes une garantie'], 1, 'C’est contraire aux règles partout, et souvent une arnaque.'),
+      q('Que fait en général une règle de régularité quand tu la dépasses ?', ['Elle ferme le compte', 'Elle retarde la réussite ou le retrait', 'Elle double l’objectif'], 1, 'Tu dois continuer jusqu’à ce que le ratio redescende.'),
+      q('Où lire les règles avant de payer ?', ['Un site comparatif avec code promo', 'La page officielle, avec une copie datée', 'Un commentaire YouTube'], 1, 'Les comparateurs gagnent une commission et sont souvent en retard sur les changements.'),
+      q('Tu achètes EURUSD sur un compte et tu le vends sur un autre pour « ne pas pouvoir perdre ». C’est :', ['Une stratégie intelligente', 'Interdit, même entre deux entreprises différentes', 'Autorisé si les comptes sont petits'], 1, 'Les entreprises détectent ces positions opposées.'),
+    ],
+    cards: [['Quelles règles lire avant de payer ?', 'Celles du challenge ET celles du compte financé.'], ['Règle de régularité à 50 % : profit nécessaire si ton meilleur jour fait 600 $ ?', '600 ÷ 0,50 = 1 200 $ au total.'], ['Annonces sur un compte FTMO Standard financé ?', 'Aucune exécution de 2 minutes avant à 2 minutes après, stop compris.'], ['Signal d’alarme sur une prop firm ?', 'Elle change les règles des comptes déjà vendus, ou retarde les retraits.']],
+    sources: [['FTMO : trader les annonces', 'https://ftmo.com/en/faq/can-i-trade-news/'], ['FTMO : pratiques interdites', 'https://ftmo.com/en/forbidden-trading-practices/'], ['FundedNext : limites de risque', 'https://help.fundednext.com/en/articles/14702245-what-are-the-risk-limits-on-a-fundednext-account'], ['Alpha Capital : risque maximal', 'https://help.alphacapitalgroup.uk/en/articles/15888623-what-is-the-max-risk-rule-and-how-does-it-work'], ['Finance Magnates : FundingTicks', 'https://www.financemagnates.com/forex/following-profit-cuts-and-trading-limits-prop-firm-fundingticks-begins-winding-down/']],
+  });
+
+  CC.lesson({
+    id: 'f3', module: 'm3', min: 10, title: 'Combien risquer pendant un challenge',
+    intro: 'Trop petit, tu n’avances pas. Trop gros, la limite du jour te tue. La simulation montre où est le bon milieu.',
+    blocks: [
+      ASK('Un bon trader (45 % de réussite, 1,5R) passe de 0,5 % à 2 % de risque pour « aller plus vite », avec 3 trades par jour. Sa chance de réussir la phase 1 passe de 96 % à :', ['90 %', '70 %', '37 %'], 2, 'Avec trois trades par jour, à 2 % de risque, une journée à trois pertes touche la limite de 5 %. C’est elle qui détruit le compte, pas la stratégie.'),
+      H('Le résultat, avec les règles FTMO de la phase 1'),
+      TAB(['Profil', '0,25 %', '0,5 %', '1 %', '2 %', '3 %'], [['Sans avantage (50 % à 1R)', '15 %', '44 %', '50 %', '29 %', '24 %'], ['Bon (45 % à 1,5R)', '97 %', '96 %', '84 %', '37 %', '35 %'], ['Bon, mais avec 0,10R de frais', '42 %', '63 %', '57 %', '26 %', '28 %'], ['Très bon (40 % à 2R)', '100 %', '98 %', '88 %', '40 %', '35 %']]),
+      P('40 000 comptes simulés par case, 3 trades par jour, 250 jours au maximum. Les vrais résultats seront moins bons : les marchés changent et les gens cassent leurs règles.'),
+      KEY('0,25 à 0,5 % par trade. 1 % est un plafond, jamais une habitude.'),
+      H('Trois leçons du tableau'),
+      OL('<b>Sans avantage, un joueur réussit la phase 1 près d’une fois sur deux avant les frais.</b> Donc une réussite ne prouve rien.', '<b>Les frais changent tout.</b> La même stratégie tombe de 96 % à 63 % avec 0,10R de coût par trade.', '<b>Le mur est entre 1 et 2 %</b>, à cause de la limite du jour.'),
+      H('En futures'),
+      P('Sur un compte « 50 000 $ » avec 2 000 $ de perte maximale, raisonne sur les <b>2 000 $</b>. Un risque de 100 à 250 $ par trade est cohérent. 500 $ (1 % du chiffre affiché), c’est un quart de ton vrai compte.'),
+      WARN('Dans la simulation futures, un trader sans avantage réussit plus souvent en risquant <i>plus</i>. Ce n’est pas un conseil, c’est une loterie : le même joueur perd ensuite le compte financé.'),
+      TOOL('montecarlo', 'Fais tourner la simulation avec tes chiffres'),
+    ],
+    darija: 'شحال خاصك تخاطر؟ <b>بين 0,25 % و 0,5 %</b> فـ كل trade. إلا طلعتي لـ <b>2 %</b>، حتى trader مزيان كيطيح من 96 % ديال النجاح لـ <b>37 %</b>، حيت 3 خسارات فـ نهار واحد كيقتلو الحساب. فـ الـ futures حسب على <b>2 000 $</b> (الخسارة القصوى)، ماشي على 50 000 $.',
+    quiz: [
+      q('Quel risque par trade est raisonnable en challenge CFD ?', ['0,25 à 0,5 %', '1 à 2 %', '3 à 5 %'], 0, 'C’est la zone où un bon trader garde presque toutes ses chances.'),
+      q('Pourquoi les chances s’effondrent-elles entre 1 % et 2 % ?', ['À cause de l’objectif', 'À cause de la limite journalière', 'À cause du levier'], 1, 'Trois pertes à 2 % font 6 %, plus que la limite de 5 %.'),
+      q('Compte futures 50 000 $, perte maximale 2 000 $. Tu risques 500 $ par trade. C’est :', ['1 % de ton compte, prudent', '25 % de ta vraie marge, trop', '10 % de ta marge'], 1, '500 ÷ 2 000 = 25 %. Quatre pertes et c’est fini.'),
+      q('Un ami sans stratégie testée a réussi la phase 1. Que dit la simulation ?', ['Il a forcément un avantage', 'Même sans avantage, ça arrive souvent', 'Il va réussir la phase 2 à coup sûr'], 1, 'Avant les frais, presque une fois sur deux avec un risque de 1 %.'),
+      q('Ta stratégie est bonne, mais tes frais passent de 0 à 0,10R par trade. Effet ?', ['Presque aucun', 'Tes chances baissent fortement', 'Tes chances montent'], 1, 'De 96 % à 63 % dans l’exemple à 0,5 % de risque.'),
+    ],
+    cards: [['Risque par trade conseillé en challenge CFD ?', '0,25 à 0,5 %. Plafond : 1 %.'], ['En futures, sur quoi calculer son risque ?', 'Sur la perte maximale (par exemple 2 000 $), pas sur le montant affiché. 100 à 250 $ par trade.'], ['Pourquoi 2 % par trade tue même un bon trader ?', 'Trois pertes dans la journée dépassent la limite de 5 %.']],
+    sources: [['FTMO : règles utilisées dans la simulation', 'https://ftmo.com/en/trading-objectives/'], ['Dynapips : simulation comparable, mêmes conclusions', 'https://dynapips.com/blog/how-much-to-risk-per-trade-prop-firm']],
+  });
+
+  CC.lesson({
+    id: 'f4', module: 'm3', min: 9, title: 'Choisir une prop firm, éviter les arnaques',
+    intro: 'La meilleure prop firm est celle qui accepte ton pays, dont tu comprends chaque règle, et qui existera encore dans un an.',
+    blocks: [
+      H('L’ordre des filtres'),
+      OL('<b>Mon pays et ma nationalité</b> sont acceptés, retrait compris, confirmé par écrit.', '<b>Ancienneté</b> : elle a survécu à 2024, année de nombreuses fermetures.', '<b>Perte maximale fixe</b> plutôt que suiveuse, pour un premier challenge.', '<b>Pas de limite de temps.</b>', '<b>Essai gratuit</b> avec les mêmes règles.', '<b>Prix</b>, en dernier.'),
+      ASK('Deux offres : A coûte 40 € avec un plancher suiveur en direct. B coûte 89 € avec une perte fixe de 10 % et un essai gratuit illimité. Pour un premier challenge ?', ['A, moins cher', 'B, plus simple et on peut répéter gratuitement'], 1, 'Un challenge moins cher qu’on rate trois fois coûte plus cher.'),
+      H('Les signes d’une arnaque'),
+      UL('Gains garantis ou « 90 % de réussite ».', 'Recrutement par groupe privé WhatsApp ou Telegram.', 'Retrait bloqué jusqu’à ce que tu paies une « taxe » ou des « frais de déblocage ».', 'Logo ou certificat d’une autorité : l’AMMC a prévenu en septembre 2026 que de faux documents circulent.', 'Paiement uniquement en crypto.', 'Style de vie de luxe, et on te paie pour recruter des amis.', 'Une formation chère présentée comme la clé d’un « compte financé ».'),
+      KEY('Personne n’a besoin de te vendre une stratégie qui marche vraiment à 90 %.'),
+      H('Le budget complet'),
+      P('Compte le prix du challenge, plus une seconde tentative possible, plus les taxes et les frais de change. Si tu résides au Maroc, les paiements en ligne à l’étranger sont limités par la dotation e-commerce : <b>20 000 DH par an</b> en 2026.'),
+      WARN('Après un échec, pas de nouvel achat le même jour. Règle : 30 jours de pause, un bilan écrit, un essai gratuit réussi, et seulement ensuite un nouvel achat.'),
+      GO('#/firms', 'Voir la comparaison des prop firms'),
+    ],
+    darija: 'قبل الثمن، سول: <b>واش كيقبلو البلاد ديالي؟ واش كيخلصو؟</b> ومن بعد: الشركة قديمة؟ الخسارة القصوى ثابتة؟ كاين essai gratuit؟ وهرب من أي واحد كيقول ليك « ربح مضمون »، ولا كيدخلك لـ groupe Telegram، ولا كيطلب منك تخلص باش يطلق ليك فلوسك. وإلا خسرتي challenge، <b>ما تشريش واحد آخر نهارها</b>. تسنا 30 يوم.',
+    quiz: [
+      q('Quel est le premier filtre pour choisir une prop firm ?', ['Le prix', 'Mon pays est accepté, retrait compris', 'Le partage des gains'], 1, 'Sans ça, le reste ne sert à rien.'),
+      q('Pour débloquer ton retrait, on te demande de payer 300 $ de « taxe ». C’est :', ['Normal', 'Un signe classique d’arnaque', 'Une règle de l’AMMC'], 1, 'L’AMMC décrit exactement ce procédé dans sa mise en garde de 2026.'),
+      q('Pourquoi se méfier des classements « meilleures prop firms 2026 » ?', ['Ils sont en anglais', 'La plupart touchent une commission sur tes achats', 'Ils sont interdits'], 1, 'Un code promo dans l’article est un bon indice.'),
+      q('Tu viens d’échouer. Quelle est la bonne suite ?', ['Racheter tout de suite avec une promo', '30 jours de pause, bilan écrit, essai gratuit réussi', 'Prendre un compte deux fois plus gros'], 1, 'Le rachat immédiat est le chemin le plus court vers des centaines de dollars perdus.'),
+      q('Pour un premier challenge, quel type de perte maximale préférer ?', ['Fixe', 'Suiveuse en direct', 'Peu importe'], 0, 'Avec une perte fixe, tes gains t’éloignent du danger.'),
+    ],
+    cards: [['Les 3 premiers filtres pour choisir une prop firm ?', 'Pays accepté avec retrait, ancienneté, perte maximale fixe.'], ['Que faire après un challenge raté ?', '30 jours de pause, bilan écrit, un essai gratuit réussi avant de repayer.'], ['Trois signes d’arnaque ?', 'Gains garantis, groupe privé WhatsApp ou Telegram, paiement demandé pour débloquer un retrait.'], ['Dotation e-commerce au Maroc en 2026 ?', '20 000 DH par an pour les paiements en ligne à l’étranger.']],
+    sources: [['AMMC : mise en garde de septembre 2026 (PDF)', 'https://www.ammc.ma/sites/default/files/Communiqu%C3%A9%20de%20presse%20-%20Mise%20en%20garde%20AMMC%20VFR_1.pdf'], ['CNMV (Espagne) : guide des fraudes', 'https://www.cnmv.es/DocPortal/Publicaciones/Guias/Guia_Estafas_y_fraudes.pdf'], ['Office des Changes : commerce électronique', 'https://www.oc.gov.ma/fr/commerce-electronique-a-international'], ['FTC : affaire IM Mastery Academy', 'https://www.ftc.gov/news-events/news/press-releases/2026/05/lead-defendants-im-mastery-academy-mlm-scheme-turn-over-tens-millions-dollars-assets-settle-ftc']],
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : window);
