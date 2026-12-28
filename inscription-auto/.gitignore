@@ -1,0 +1,3 @@
+node_modules/
+# Comptes créés (mots de passe en clair) : ne jamais versionner
+donnees/

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guichet</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></symbol>
+  </svg>
+
+  <header class="top">
+    <h1>Guichet</h1>
+    <p>Un site, un email : le compte est créé et noté pour vous.</p>
+  </header>
+
+  <main>
+    <form id="form" class="desk" novalidate>
+      <label class="field">
+        <span>Site</span>
+        <input id="site" name="site" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="exemple.com" required>
+      </label>
+      <label class="field">
+        <span>Votre email</span>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required>
+      </label>
+
+      <fieldset class="card" id="card">
+        <legend class="sr">Identité générée</legend>
+        <div class="card-head">
+          <h2>Fiche d’inscription</h2>
+          <button type="button" id="shuffle" class="soft"><svg><use href="#i-dice"/></svg>Autre identité</button>
+        </div>
+        <div class="line" data-roles="gender"><label for="gender">Civilité</label><select id="gender"><option value="femme">Madame</option><option value="homme">Monsieur</option></select><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="line" data-roles="firstName fullName"><label for="firstName">Prénom</label><input id="firstName" autocomplete="off" spellcheck="false"><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="line" data-roles="lastName fullName"><label for="lastName">Nom</label><input id="lastName" autocomplete="off" spellcheck="false"><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="line" data-roles="birthDate birthYear"><label for="birthDate">Naissance</label><input id="birthDate" type="date"><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="line" data-roles="country"><label for="country">Pays</label><select id="country"></select><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="line" data-roles="username"><label for="username">Compte</label><input id="username" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" class="icon" id="newUsername" aria-label="Autre nom de compte" title="Autre nom de compte"><svg><use href="#i-again"/></svg></button><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="line" data-roles="password"><label for="password">Mot de passe</label><input id="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" class="icon" id="newPassword" aria-label="Autre mot de passe" title="Autre mot de passe"><svg><use href="#i-again"/></svg></button><svg class="tick"><use href="#i-check"/></svg></div>
+        <div class="stamp" id="stamp" hidden><b></b><span></span></div>
+      </fieldset>
+
+      <label class="agree"><input type="checkbox" id="acceptTerms"><span>Accepter les conditions d’utilisation du site à ma place. Sinon, l’application vous les présente avant l’envoi.</span></label>
+
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <button class="main" id="launch">Lancer l’inscription</button>
+      <button type="button" class="stop" id="stop" hidden>Arrêter</button>
+    </form>
+
+    <section class="stage" aria-label="Déroulement">
+      <ol class="steps" id="steps">
+        <li data-step="open">Ouvrir</li><li data-step="find">Trouver</li><li data-step="fill">Remplir</li><li data-step="submit">Envoyer</li><li data-step="confirm">Vérifier</li>
+      </ol>
+
+      <div class="notice" id="notice" role="status" hidden>
+        <h2></h2>
+        <p></p>
+        <ul></ul>
+        <form id="codeForm" hidden><label class="sr" for="code">Code reçu par email</label><input id="code" inputmode="text" autocomplete="one-time-code" placeholder="123456"><button class="main">Valider le code</button></form>
+        <div class="actions" id="actions"></div>
+      </div>
+
+      <div class="browser" id="browser">
+        <div class="bar"><span class="address" id="address">Aucune page ouverte</span><button type="button" class="soft" id="closeTab" hidden>Fermer cet onglet</button></div>
+        <div class="screen" id="screen" aria-label="Page du site">
+          <canvas id="canvas" width="1280" height="800" hidden></canvas>
+          <div class="empty" id="empty">
+            <p>La page du site s’affiche ici pendant l’inscription. Vous pouvez y cliquer et y écrire dès que l’application vous passe la main.</p>
+            <button type="button" class="soft" id="demo">Essayer avec le site de démo</button>
+          </div>
+        </div>
+        <form class="typing" id="typing" hidden><label class="sr" for="typed">Écrire dans la page</label><input id="typed" autocomplete="off" autocapitalize="none" placeholder="Touchez un champ, puis écrivez ici"><button class="soft">Écrire</button><button type="button" class="soft" id="erase" aria-label="Effacer un caractère">⌫</button></form>
+      </div>
+      <ol class="log" id="log"></ol>
+    </section>
+
+    <section class="book" id="book">
+      <div class="book-head">
+        <h2>Comptes <span id="count"></span></h2>
+        <a class="soft" id="download" href="/api/accounts.csv" download="comptes.csv" hidden><svg><use href="#i-down"/></svg>Télécharger le fichier</a>
+      </div>
+      <p class="path">Notés dans <code id="file"></code></p>
+      <p id="none">Le premier compte créé apparaîtra ici.</p>
+      <div class="table" id="tableBox" hidden>
+        <table><thead><tr><th>Site</th><th>Email</th><th>Compte</th><th>Mot de passe</th><th>Statut</th><th>Date</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="login">
+    <form id="loginForm">
+      <h2>Guichet</h2>
+      <label class="field"><span>Mot de passe de l’application</span><input id="appPassword" type="password" autocomplete="current-password" required></label>
+      <p class="problem" id="loginProblem" role="alert" hidden></p>
+      <button class="main">Entrer</button>
+    </form>
+  </dialog>
+</body>
+</html>
