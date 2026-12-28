@@ -169,6 +169,41 @@ it('formulaire en arabe, date en trois champs', async () => {
   assert.deepEqual([form.j, form.m, form.y], ['05', '11', '1990'])
 })
 
+it('jeton caché, date « 04 », sans nom de compte : tout part comme prévu et l’email sert d’identifiant', async () => {
+  const { run, pauses, account } = await signup('/jeton/form', { identity: { birthDate: '1995-04-15' } })
+  assert.deepEqual(pauses, [])
+  assert.equal(run.result.status, 'verify')
+  const { state, ...form } = received.jeton[0]
+  assert.match(state, /^etat-\d+$/)
+  assert.deepEqual(form, {
+    email, password: run.identity.password, lastname: run.identity.lastName, firstname: run.identity.firstName,
+    'birthday-day': '15', 'birthday-month': '04', 'birthday-year': '1995',
+  })
+  assert.equal(account.username, email)
+  assert.equal(account.password, form.password)
+})
+
+it('adresse d’envoi donnée à la place de la page : l’application l’explique', async () => {
+  let message
+  const { pauses } = await signup('/jeton/form-submit', { onPause: (r, pause) => { message = pause.message; r.cancel() } })
+  assert.deepEqual(pauses, ['form'])
+  assert.match(message, /celle qui reçoit les données/)
+})
+
+it('pare-feu : arrêt net avec la vraie raison, rien dans le fichier', async () => {
+  const { run, pauses, account } = await signup('/pare-feu')
+  assert.deepEqual(pauses, [])
+  assert.equal(run.state, 'failed')
+  assert.match(run.result.message, /refuse l’accès.*403/)
+  assert.equal(account, undefined)
+})
+
+it('vérification humaine : l’utilisateur la passe, puis l’inscription reprend seule', async () => {
+  const { run, pauses } = await signup('/verification', { onPause: (r) => clickAt(r, 150, 180) })
+  assert.deepEqual(pauses, ['blocked'])
+  assert.equal(run.result?.status, 'verify', JSON.stringify(run))
+})
+
 it('une page de connexion n’est jamais remplie', async () => {
   const { pauses } = await signup('/connexion')
   assert.deepEqual(pauses, ['form'])

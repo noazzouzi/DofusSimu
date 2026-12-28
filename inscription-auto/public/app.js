@@ -131,7 +131,10 @@ function showRun(next) {
     }
   }
   for (const line of document.querySelectorAll('.line')) {
-    line.classList.toggle('done', !!run && line.dataset.roles.split(' ').some((role) => run.filled.includes(role)))
+    const used = !!run && line.dataset.roles.split(' ').some((role) => run.filled.includes(role))
+    line.classList.toggle('done', used)
+    // Une valeur que le site n'a pas demandée n'existe pas chez lui : on la barre une fois l'inscription finie.
+    line.classList.toggle('unused', ['created', 'verify'].includes(run?.result?.status) && !used)
   }
 
   const position = run ? STEPS.indexOf(run.step) : -1

@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { chromium } from 'playwright'
 import {
   chooseOption, classifyFields, findCookieButton, findSignupForm, findSignupLink, formatBirthDate, isUsernameTaken,
-  looksBlocked, pickSubmit, radioGender, readOutcome,
+  isRefused, looksBlocked, pickSubmit, radioGender, readOutcome,
 } from './forms.js'
 import { generatePassword, generateUsername } from './identity.js'
 import { LiveView, VIEWPORT } from './live.js'
@@ -69,6 +69,7 @@ export class Run extends EventEmitter {
   #visitedLinks = new Set()
   #submitted = false
   #refused = false
+  #wrongAddress = false
   #followed = new WeakSet()
 
   constructor({ id, url, email, identity, acceptTerms, store }) {
@@ -173,7 +174,16 @@ export class Run extends EventEmitter {
     await this.#settle()
 
     // Les pages « vérification en cours, patientez » passent souvent seules : on attend avant de solliciter l'utilisateur.
-    let blocked = looksBlocked(await this.#scan(), response?.status())
+    const status = response?.status()
+    const first = await this.#scan()
+    let blocked = looksBlocked(first, status)
+    if (isRefused(first, status) && !(await this.#captcha()).present) {
+      await sleep(3000) // le temps qu'une éventuelle vérification automatique s'affiche
+      if (isRefused(await this.#scan(), status) && !(await this.#captcha()).present) {
+        throw expected(`Le site refuse l’accès à ce navigateur (erreur ${status}). Rien n’a été envoyé : inscrivez-vous à la main sur ce site.`)
+      }
+    }
+    this.#wrongAddress = [404, 405].includes(status) && !blocked
     if (blocked) this.#say('Le site vérifie la connexion, patientez…')
     for (let i = 0; i < 10 && blocked; i++) {
       await sleep(1200)
@@ -301,7 +311,7 @@ export class Run extends EventEmitter {
       }
       const action = await this.#ask('form', {
         title: 'Je ne trouve pas le formulaire d’inscription',
-        message: 'Affichez-le dans la fenêtre (menu, bouton « S’inscrire »…), puis reprenez. Vous pouvez aussi relancer avec l’adresse exacte de la page d’inscription.',
+        message: this.#wrongAddress ? 'Cette adresse ne s’ouvre pas comme une page : c’est peut-être celle qui reçoit les données. Arrêtez, puis relancez avec l’adresse de la page où le formulaire s’affiche.' : 'Affichez-le dans la fenêtre (menu, bouton « S’inscrire »…), puis reprenez. Vous pouvez aussi relancer avec l’adresse exacte de la page d’inscription.',
       })
       if (action.verdict) return action
       hop = 0

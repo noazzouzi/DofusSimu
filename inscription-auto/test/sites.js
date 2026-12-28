@@ -78,6 +78,30 @@ export function testSites() {
     <fieldset><legend>Date de naissance</legend><input name="j" placeholder="JJ"><input name="m" placeholder="MM"><input name="y" placeholder="AAAA"></fieldset><button>تسجيل</button></form>`, 'حساب', 'ar')))
   app.post('/arabe', (req, res) => { keep('arabe', req); res.send(html('<p>تم إنشاء حسابك</p>')) })
 
+  // Jeton caché à usage unique, date en trois listes « 04 », pas de nom de compte ; l'adresse d'envoi n'est pas une page.
+  const tokens = new Set()
+  app.get('/jeton/form', (req, res) => {
+    const token = `etat-${tokens.size + 1}`
+    tokens.add(token)
+    const list = (name, label, from, to) => `<select name="${name}" aria-label="${label}"><option value="">${label}</option>${Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => String(from < to ? from + i : from - i).padStart(2, '0')).map((v) => `<option>${v}</option>`).join('')}</select>`
+    res.send(html(`<h1>Créer un compte</h1><form method="post" action="/jeton/form-submit"><input type="hidden" name="state" value="${token}"><input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Mot de passe" required><input name="lastname" placeholder="Nom" required><input name="firstname" placeholder="Prénom" required>
+      ${list('birthday-day', 'Jour', 1, 31)}${list('birthday-month', 'Mois', 1, 12)}${list('birthday-year', 'Année', 2026, 1900)}<button type="submit">Valider</button></form>`))
+  })
+  app.post('/jeton/form-submit', (req, res) => {
+    if (!tokens.delete(req.body.state)) return res.status(400).send(html('<p class="error">Session invalide</p>'))
+    keep('jeton', req)
+    res.send(html('<p>Un email de confirmation vous a été envoyé.</p>'))
+  })
+  app.get('/jeton/form-submit', (req, res) => res.status(405).send(html('<p>Method Not Allowed</p>')))
+
+  // Refus net d'un pare-feu, et vérification humaine que l'utilisateur doit passer.
+  app.get('/pare-feu', (req, res) => res.status(403).send(html('<h1>403 ERROR</h1><h2>The request could not be satisfied.</h2><p>Request blocked.</p>', 'ERROR')))
+  let human = false
+  app.get('/verification', (req, res) => (human ? res.redirect('/jeton/form')
+    : res.status(405).send(html('<h1>Human Verification</h1><button style="position:absolute;left:50px;top:150px;width:200px;height:60px" onclick="location=\'/verification/ok\'">Commencer</button>', 'Human Verification'))))
+  app.get('/verification/ok', (req, res) => { human = true; res.redirect('/verification') })
+
   // Rien à remplir, et une connexion qui ne doit surtout pas être prise pour une inscription.
   app.get('/connexion', (req, res) => { res.send(html('<h1>Connexion</h1><form method="post"><input type="email" name="email"><input type="password" name="password"><button>Se connecter</button></form>', 'Connexion')) })
   app.post('/connexion', (req, res) => { keep('connexion', req); res.send(html('ok')) })

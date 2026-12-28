@@ -79,6 +79,9 @@ button:disabled { opacity: .5; cursor: default; filter: none; transform: none }
 .tick { grid-column: 4; justify-self: end; color: var(--ok); stroke-width: 3; opacity: 0; transform: scale(.4) }
 .line.done .tick { opacity: 1; transform: none; transition: opacity .15s, transform .25s cubic-bezier(.3, 1.8, .6, 1) }
 
+.line.unused { opacity: .5 }
+.line.unused input, .line.unused select { text-decoration: line-through }
+
 .stamp {
   position: absolute; right: 48px; top: 70px; padding: 6px 14px; text-align: center; color: var(--blue); border: 3px solid; border-radius: 6px;
   transform: rotate(-9deg); pointer-events: none; animation: stamp .28s cubic-bezier(.2, 0, .3, 1);

@@ -277,7 +277,11 @@ export const isUsernameTaken = (messages) =>
       !/mail|courriel/.test(text) && /deja|already|taken|\bpris\b|exist|indisponible|not available|unavailable/.test(text)
   })
 
+/** Refus net du pare-feu : ni vérification à passer, ni page à lire. */
+export const isRefused = (scan, status) =>
+  [401, 403, 429].includes(status) && !scan.fields.some((f) => f.visible) && !scan.buttons.length
+
 export const looksBlocked = (scan, status) =>
-  /just a moment|attention required|access denied|verification de securite|checking your browser|verify(ing)? you are (a )?human|are you a robot|pardon our interruption|acces refuse|unusual traffic|(demande|navigateur|connexion|request|browser|connection).{0,30}(en cours de verification|is being verified|being checked)/
+  /just a moment|attention required|access denied|human verification|confirm you are human|request (could not be satisfied|blocked)|verification de securite|checking your browser|verify(ing)? you are (a )?human|are you a robot|pardon our interruption|acces refuse|unusual traffic|(demande|navigateur|connexion|request|browser|connection).{0,30}(en cours de verification|is being verified|being checked)/
     .test(words([scan.title, ...scan.headings, ...scan.lines.slice(0, 15)].join(' '))) ||
   ([401, 403, 429, 503].includes(status) && !scan.fields.some((f) => f.visible))

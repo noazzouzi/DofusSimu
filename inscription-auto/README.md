@@ -70,7 +70,11 @@ docker run -d -p 3000:3000 -e APP_PASSWORD='un-mot-de-passe-long' -v guichet:/ap
 ## Limites
 
 - Une inscription à la fois, avec l'email que vous donnez. Pas de création en série.
-- Aucun captcha n'est contourné. Certains sites refusent tout navigateur piloté : là, il faut s'inscrire à la main.
+- Aucun captcha ni pare-feu n'est contourné. Si un site refuse le navigateur piloté (« erreur 403 »), il faut s'y
+  inscrire à la main.
+- Donnez l'adresse de la page où le formulaire **s'affiche**, pas celle qui reçoit les données (`…/form-submit`) : le
+  jeton caché du formulaire (`state`) est délivré par la page.
+- Si le site ne demande pas de nom de compte, c'est l'email qui est noté comme identifiant.
 - Une identité inventée ne convient pas partout : banque, administration, achat ou tout site qui vérifie l'identité
   exigent vos vraies informations. Vérifiez aussi que le site accepte ce type d'inscription.
 

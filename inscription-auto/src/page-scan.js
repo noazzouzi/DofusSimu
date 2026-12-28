@@ -139,12 +139,13 @@ export function scanCaptcha() {
   const shown = (el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && box(el).width > 60 && box(el).height > 40
   const frames = [...document.querySelectorAll('iframe')].filter(shown)
   const src = (el) => el.src || ''
+  const amazon = [...document.querySelectorAll('awswaf-captcha, .amzn-captcha-modal, #amzn-captcha-verify-button')].some(shown)
   const widget = frames.some((f) =>
     (/recaptcha\/(api2|enterprise)\/anchor/.test(src(f)) && !/size=invisible/.test(src(f))) ||
     (/hcaptcha\.com/.test(src(f)) && /frame=checkbox/.test(src(f)) && !/size=invisible/.test(src(f))) ||
     /arkoselabs|funcaptcha|captcha-delivery|geetest/.test(src(f)),
-  ) || [...document.querySelectorAll('.cf-turnstile, .g-recaptcha:not([data-size=invisible]), .h-captcha:not([data-size=invisible])')].some(shown)
-  const challenge = frames.some((f) =>
+  ) || amazon || [...document.querySelectorAll('.cf-turnstile, .g-recaptcha:not([data-size=invisible]), .h-captcha:not([data-size=invisible])')].some(shown)
+  const challenge = amazon || frames.some((f) =>
     (/recaptcha\/(api2|enterprise)\/bframe/.test(src(f)) || (/hcaptcha\.com/.test(src(f)) && /frame=challenge/.test(src(f)))) &&
     box(f).height > 200 && box(f).top > -500 && box(f).top < innerHeight,
   )
